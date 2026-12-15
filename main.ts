@@ -12,6 +12,7 @@ import {
 
 const HRR_BASE = "https://007.sihamann.deno.net"
 const RIS_BASE = "https://testphase.rechtsinformationen.bund.de"
+const RIS_CASE_LAW_PATH = "/v1/rechtsprechung"
 const BURHOFF_BASE = "https://009.sihamann.deno.net"
 const BURHOFF_BLOG_BASE = "https://blog.burhoff.de"
 
@@ -230,11 +231,11 @@ function extractRisDecision(
     snippet,
     htmlPath:
       documentNumber
-        ? `/v1/case-law/${encodeURIComponent(documentNumber)}.html`
+        ? `${RIS_CASE_LAW_PATH}/${encodeURIComponent(documentNumber)}.html`
         : null,
     xmlPath:
       documentNumber
-        ? `/v1/case-law/${encodeURIComponent(documentNumber)}.xml`
+        ? `${RIS_CASE_LAW_PATH}/${encodeURIComponent(documentNumber)}.xml`
         : null,
     source:
       "Rechtsinformationen des Bundes",
@@ -262,7 +263,7 @@ async function searchBverfgRis(
   while (pageIndex < maxPages) {
     const data = await getJson(
       RIS_BASE,
-      "/v1/case-law",
+      RIS_CASE_LAW_PATH,
       {
         searchTerm:
           query?.trim() || undefined,
@@ -368,7 +369,7 @@ function normalizeRisDocumentNumber(
 
   const match =
     pathname.match(
-      /\/v1\/case-law\/([^/]+?)(?:\.html|\.xml)?$/,
+      /\/v1\/(?:rechtsprechung|case-law)\/([^/]+?)(?:\.html|\.xml)?$/,
     )
 
   if (!match) {
@@ -391,7 +392,7 @@ async function fetchRisDecisionHtml(
     )
 
   const url =
-    `${RIS_BASE}/v1/case-law/` +
+    `${RIS_BASE}${RIS_CASE_LAW_PATH}/` +
     `${encodeURIComponent(documentNumber)}.html`
 
   const html =
@@ -1040,7 +1041,7 @@ Alle Tools sind ausschließlich lesend.
             const data =
               await getJson(
                 RIS_BASE,
-                "/v1/case-law",
+                RIS_CASE_LAW_PATH,
                 {
                   court:
                     "BVerfG",
